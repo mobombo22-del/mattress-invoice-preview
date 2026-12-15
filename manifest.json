@@ -1,0 +1,15 @@
+{
+  "name": "فاتورة أوردر مراتب",
+  "short_name": "فاتورة مراتب",
+  "description": "أداة لمصنع مراتب: إدخال بنود الأوردر وحساب الإجمالي وإخراج فاتورة للواتساب أو الطباعة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#0f5c4d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
