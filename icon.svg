@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="مرتبة">
+  <rect width="192" height="192" rx="40" fill="#0f5c4d"/>
+  <rect x="30" y="70" width="132" height="56" rx="14" fill="#f4e7d0"/>
+  <rect x="30" y="70" width="132" height="20" rx="10" fill="#e8d6b8"/>
+  <path d="M46 88h100" stroke="#d9c3a0" stroke-width="3" stroke-linecap="round"/>
+  <rect x="30" y="126" width="132" height="10" rx="5" fill="#d9c3a0"/>
+  <rect x="120" y="52" width="30" height="26" rx="7" fill="#d98324"/>
+  <text x="96" y="168" font-family="Tahoma, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">مراتب</text>
+</svg>
