@@ -1,4 +1,4 @@
-var CACHE = 'mattress-invoice-v1';
+var CACHE = 'mattress-invoice-v2';
 var FILES = ['./', './index.html', './styles.css', './app.js', './data.js', './icon.svg', './manifest.json'];
 
 self.addEventListener('install', function (e) {
@@ -19,30 +19,22 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+/* الأول الشبكة، ولو مفيش نت يرجع من الكاش. كده أي تعديل في الأسعار بيوصل
+   على طول، والأداة لسه شغالة من غير إنترنت. */
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
 
-  if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request)
-        .then(function (res) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-          return res;
-        })
-        .catch(function () { return caches.match('./index.html'); })
-    );
-    return;
-  }
-
   e.respondWith(
-    caches.match(e.request).then(function (hit) {
-      if (hit) return hit;
-      return fetch(e.request).then(function (res) {
+    fetch(e.request)
+      .then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
         return res;
-      }).catch(function () { return caches.match('./index.html'); });
-    })
+      })
+      .catch(function () {
+        return caches.match(e.request).then(function (hit) {
+          return hit || caches.match('./index.html');
+        });
+      })
   );
 });
