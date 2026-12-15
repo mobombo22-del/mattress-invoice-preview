@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>فاتورة أوردر مراتب</title>
+<meta name="description" content="أداة لمصنع مراتب: إدخال بنود الأوردر بسرعة (نوع، مقاس، كمية)، حساب الإجمالي، وإخراج فاتورة تبعتها واتساب أو تطبعها." />
+<meta name="theme-color" content="#0f5c4d" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="فاتورة مراتب" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="badge">نسخة تجريبية · أسعار وهمية</span>
+    <h1>فاتورة أوردر مراتب</h1>
+    <p class="lead">ضيف بنود الأوردر واحدة ورا التانية. السعر بيتجاب لوحده من قايمة الأسعار، وتقدر تغيّره في أي بند. في الآخر تطلع فاتورة جاهزة للواتساب أو للطباعة.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="h-head">
+    <div class="section-head">
+      <h2 id="h-head">بيانات الفاتورة</h2>
+      <span class="count">تظهر في أول الفاتورة</span>
+    </div>
+    <div class="grid2">
+      <label class="fld">
+        <span>اسم المصنع</span>
+        <input id="f-factory" class="f" type="text" maxlength="60" placeholder="اكتب اسم المصنع" autocomplete="organization" />
+      </label>
+      <label class="fld">
+        <span>تليفون</span>
+        <input id="f-phone" class="f" type="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" autocomplete="tel" />
+      </label>
+      <label class="fld">
+        <span>تاريخ الأوردر</span>
+        <input id="f-date" class="f" type="date" />
+      </label>
+      <label class="fld">
+        <span>العميل (اختياري)</span>
+        <input id="f-cust" class="f" type="text" maxlength="60" placeholder="اسم العميل" />
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-add">
+    <div class="section-head">
+      <h2 id="h-add">إضافة بند</h2>
+      <span class="count">السعر من القايمة · قابل للتعديل</span>
+    </div>
+    <div class="quick">
+      <label class="fld">
+        <span>النوع</span>
+        <select id="q-type" class="f sel"></select>
+      </label>
+      <label class="fld">
+        <span>المقاس</span>
+        <select id="q-size" class="f sel"></select>
+      </label>
+      <label class="fld">
+        <span>الكمية</span>
+        <input id="q-qty" class="f num" type="number" inputmode="numeric" min="1" step="1" value="1" />
+      </label>
+      <label class="fld">
+        <span>سعر الوحدة (جنيه)</span>
+        <input id="q-price" class="f num" type="number" inputmode="decimal" min="0" step="1" />
+      </label>
+      <div class="fld full" id="q-dims" hidden>
+        <span>مقاس مخصص (عرض × طول × ارتفاع سم)</span>
+        <div class="triple">
+          <input id="q-w" class="f num" type="number" inputmode="numeric" min="0" step="1" placeholder="عرض" aria-label="العرض" />
+          <input id="q-l" class="f num" type="number" inputmode="numeric" min="0" step="1" placeholder="طول" aria-label="الطول" />
+          <input id="q-h" class="f num" type="number" inputmode="numeric" min="0" step="1" placeholder="ارتفاع" aria-label="الارتفاع" />
+        </div>
+      </div>
+      <button class="btn primary full" id="q-add" type="button">+ إضافة بند</button>
+    </div>
+    <p class="hint">النوع والمقاس بيفضلوا زي ما هما بعد الإضافة، عشان تضيف بنود ورا بعض بسرعة. لو المقاس مش في القايمة اختار «مقاس مخصص».</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-lines">
+    <div class="section-head">
+      <h2 id="h-lines">بنود الأوردر</h2>
+      <span class="count" id="line-count">0 بند</span>
+    </div>
+    <div class="lines" id="lines"></div>
+    <p class="hint" id="lines-empty">لسه مفيش بنود. ضيف أول بند من فوق.</p>
+  </section>
+
+  <section class="panel totals" aria-labelledby="h-tot">
+    <h2 id="h-tot">إجمالي الأوردر</h2>
+    <dl class="rows">
+      <div class="row"><dt>عدد القطع</dt><dd id="t-pieces">0</dd></div>
+      <div class="row"><dt>عدد البنود</dt><dd id="t-lines">0</dd></div>
+      <div class="row grand"><dt>الإجمالي الكلي</dt><dd><span id="t-total">0</span> <span class="cur">ج.م</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" aria-labelledby="h-inv">
+    <div class="section-head">
+      <h2 id="h-inv">الفاتورة</h2>
+      <span class="count">جاهزة للنسخ أو الواتساب</span>
+    </div>
+    <label class="fld">
+      <span>المدفوع مقدم / عربون (جنيه)</span>
+      <input id="f-deposit" class="f num" type="number" inputmode="decimal" min="0" step="1" value="0" />
+    </label>
+    <dl class="rows light">
+      <div class="row"><dt>الإجمالي</dt><dd id="i-total">0 ج.م</dd></div>
+      <div class="row"><dt>المدفوع مقدم</dt><dd id="i-paid">0 ج.م</dd></div>
+      <div class="row"><dt>المتبقي</dt><dd id="i-due">0 ج.م</dd></div>
+    </dl>
+    <textarea id="summary" class="summary" rows="16" readonly aria-label="نص الفاتورة"></textarea>
+    <div class="actions">
+      <button class="btn primary" id="copy" type="button">نسخ الفاتورة</button>
+      <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">فتح واتساب</a>
+      <button class="btn ghost" id="print" type="button">طباعة / PDF</button>
+    </div>
+    <p class="hint">الأوردر بيتحفظ في متصفحك انت بس، عشان مايضيعش لو قفلت الصفحة. مفيش سيرفر ولا قاعدة بيانات.</p>
+  </section>
+
+  <footer class="foot">
+    <p>كل الأسعار والأنواع هنا أمثلة وهمية للتجربة، مش قايمة أسعار حقيقية.</p>
+    <button class="linkbtn" id="new" type="button">أوردر جديد (يمسح كل حاجة)</button>
+  </footer>
+</div>
+
+<template id="line-tpl">
+  <article class="lrow">
+    <div class="lhead">
+      <span class="idx">1</span>
+      <div class="lbtns">
+        <button class="mini dup" type="button">نسخ</button>
+        <button class="mini del" type="button" aria-label="حذف البند">×</button>
+      </div>
+    </div>
+    <div class="lfields">
+      <label class="lf wide"><span>النوع</span><select class="f sel type"></select></label>
+      <label class="lf"><span>العرض</span><input class="f num" type="number" inputmode="numeric" min="0" step="1" data-k="w" /></label>
+      <label class="lf"><span>الطول</span><input class="f num" type="number" inputmode="numeric" min="0" step="1" data-k="l" /></label>
+      <label class="lf"><span>الارتفاع</span><input class="f num" type="number" inputmode="numeric" min="0" step="1" data-k="h" /></label>
+      <label class="lf"><span>الكمية</span><input class="f num" type="number" inputmode="numeric" min="0" step="1" data-k="qty" /></label>
+      <label class="lf"><span>سعر الوحدة</span><input class="f num" type="number" inputmode="decimal" min="0" step="1" data-k="price" /></label>
+    </div>
+    <div class="ltotal">
+      <span class="meta"></span>
+      <span class="total"></span>
+    </div>
+  </article>
+</template>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print-sheet"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
